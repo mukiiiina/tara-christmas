@@ -1,0 +1,13 @@
+* text=auto
+*.js text eol=lf
+*.mjs text eol=lf
+*.css text eol=lf
+*.json text eol=lf
+*.md text eol=lf
+*.txt text eol=lf
+*.html text eol=lf
+*.cmd text eol=crlf
+*.woff2 binary
+*.png binary
+/Tara-*.html -text -whitespace linguist-generated=true
+/media/sound/clips.js linguist-generated=true

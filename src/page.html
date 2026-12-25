@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#061936"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect fill='%230e2c52' width='64' height='64' rx='15'/%3E%3Cpath fill='white' d='M7 35Q6 24 18 13Q22 9 28 17Q31 16 36 17Q42 9 46 13Q58 24 57 35C57 60 7 60 7 35Z'/%3E%3Cg fill='%23122558'%3E%3Cellipse cx='21' cy='33' rx='7' ry='6'/%3E%3Cellipse cx='43' cy='33' rx='7' ry='6'/%3E%3C/g%3E%3C/svg%3E"><title>Tara · 圣诞树顶见！像素版</title><style>/*style*/</style></head>
+<body>
+<svg aria-hidden="true" width="0" height="0" style="position:absolute"><defs>
+<symbol id="music" viewBox="0 0 24 24"><path d="M9 17V6l11-2v12M9 9l11-2"/><ellipse cx="6" cy="18" rx="3" ry="2.4"/><ellipse cx="17" cy="16" rx="3" ry="2.4"/></symbol>
+<symbol id="mute" viewBox="0 0 24 24"><path d="M3 3l18 18M9 17v-4m0-7 11-2v11M9 9l11-2"/><ellipse cx="6" cy="18" rx="3" ry="2.4"/></symbol>
+<symbol id="book" viewBox="0 0 24 24"><rect x="6" y="3" width="14" height="18" rx="2"/><path d="M3 6v12M13 8l1.2 2.6L17 12l-2.8 1.4L13 16l-1.4-2.6L9 12l2.6-1.4z"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path stroke-width="3.4" d="M8 6v12m8-12v12"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+<symbol id="gift" viewBox="0 0 24 24"><rect x="2" y="8" width="20" height="4" rx="1"/><path d="M4 12v9h16v-9M12 8v13M12 8C9 0 3 2 5 6Q6 8 12 8C15 0 21 2 19 6Q18 8 12 8Z"/></symbol>
+<symbol id="star" viewBox="0 0 24 24"><path fill="#ffca4d" stroke="#ffe89e" stroke-width="1.4" d="M12 1.7l3.2 6.7 7.3 1-5.3 5.1 1.3 7.2-6.5-3.45-6.5 3.45 1.3-7.2-5.3-5.1 7.3-1z"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="m5 6 7 5 7-5m-14 7 7 5 7-5"/></symbol>
+<symbol id="heart" viewBox="0 0 24 24"><path d="M12 21S2 14 2 7.9C2 2.4 9 1 12 6 15 1 22 2.4 22 7.9 22 14 12 21 12 21Z"/></symbol>
+<symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M3 6 12 13 21 6M3 18 9 11M21 18 15 11"/></symbol>
+<symbol id="hanger" viewBox="0 0 24 24"><path d="M9.5 6a2.5 2.5 0 1 1 3.5 2.3L12 9v1L2 17q-1 2 1 2h18q2 0 1-2L12 10"/></symbol>
+<symbol id="mug" viewBox="0 0 24 24"><path d="M3 9h14v6a7 6 0 0 1-14 0ZM17 10h2a3 3 0 1 1-2 6M7 6c1-2-2-2 0-4M12 6c1-2-2-2 0-4"/></symbol>
+</defs></svg>
+<div id="backdrop"></div>
+<main id="app" data-mode="cover">
+<div hidden id="artwork"></div><canvas id="world" aria-label="Tara 圣诞树顶见"></canvas><canvas hidden id="pixels" aria-label="心愿速递，单击跳跃"></canvas><canvas id="flurry"></canvas>
+<div id="flash"></div>
+<section class="layer" id="cover">
+<div class="mast"><div class="brand">TARA</div><h1 aria-label="圣诞树顶见！"><i>圣</i><i>诞</i><i>树</i><i>顶</i><i>见</i><i>！</i></h1><p>下班前，去当一次圣诞老人</p></div>
+<button id="avatar" aria-label="和 Tara 打招呼"></button><div id="aside" hidden></div>
+<button id="closet" class="tag"><svg><use href="#hanger"/></svg>换装</button>
+<button id="map" class="tag"><svg><use href="#star"/></svg>选关</button>
+<div class="actions"><button class="primary letter" id="start"><svg><use href="#mail"/></svg>拆开心愿信</button><button id="resumeRun" hidden>继续上次的旅程</button></div>
+</section>
+<div id="story" class="layer" hidden><div class="scene-title"><small id="storytime">12 月 24 日　·　17:59</small><h2 id="storyhead"></h2></div>
+<button id="skip">跳过</button><div id="dialog"><div><strong id="speaker"></strong><p id="line"></p></div><button id="nextline">继续 <svg><use href="#arrow"/></svg></button></div></div>
+<section hidden id="chat" class="layer"><button class="circle" id="chatExit" aria-label="回到小屋"><svg><use href="#close"/></svg></button>
+<div class="scene-title"><small>Tara　✦　Skill Chat</small><h2 id="chatHead">许个愿，找位搭子</h2></div>
+<div id="thread"><p id="request">我会用雪杖搭桥，想找个搭子一起送信。</p><div id="response" hidden><b id="who"></b><p id="reply"></p></div></div>
+<div id="choice"><p>Tara 找到了两位搭子，想和谁聊聊？</p><div><button id="coffee"><svg><use href="#mug"/></svg><b>咖啡师 · 栗子</b><small>障碍前放慢时间</small></button><button id="dj"><svg><use href="#music"/></svg><b>乐手 · 阿拍</b><small>用节奏吸住来信</small></button></div></div>
+<div class="actions" id="join" hidden><button class="primary" id="pair">约好啦，出发！</button><button id="reselect">换个搭子</button></div></section>
+<section id="post" class="layer" hidden>
+  <div class="scene-title"><small>Tara　·　Skill Chat</small><h2>给心愿找个搭子</h2></div>
+  <div class="note"><small id="stamp"></small><p id="wishText"></p><strong id="reason"></strong></div>
+  <div id="friends"><p>谁刚好能帮上忙？</p><div id="buddies"></div></div>
+</section>
+<section class="layer" id="game" hidden>
+<div class="mission"><b id="roundNo"></b><div><h2 id="mission"></h2><p id="goal"></p></div></div>
+<div id="score"><svg><use href="#star"/></svg><b>0</b></div><div id="progress"><i></i></div>
+<div id="badges"><span></span></div>
+<div id="guide"><div id="power" hidden><div></div></div><span id="hint"></span></div>
+<div id="paws" hidden><button id="leftPaw">Tara 跳</button><button id="rightPaw">搭子跳</button></div>
+<button id="assist" hidden>让搭子挡住雪球</button>
+<div id="pop" hidden><div id="cheer"></div></div>
+</section>
+<section id="reward" class="layer" hidden><div class="scene-title"><small id="achieve"></small><h2 id="item"></h2><p id="quip"></p></div><div class="actions"><button class="primary" id="continue"></button><button id="retryLevel">再挑战一次</button></div></section>
+<section id="finale" class="layer" hidden><div class="scene-title"><small id="endtime">18:00　·　装扮 4 / 4</small><h2 id="endhead">圣诞老人，下班啦！</h2><p id="endline">圣诞斗篷到手，整棵树也送给你。</p></div><div class="actions"><button class="primary" id="unwrap"><svg><use href="#gift"/></svg>拆开圣诞盲盒</button></div></section>
+<div id="tools"><button id="album" class="tag" aria-label="我的圣诞卡"><svg><use href="#book"/></svg>卡册</button><button id="sound" class="circle" aria-label="关闭声音"><svg><use href="#music"/></svg></button><button id="stop" hidden class="circle" aria-label="暂停游戏"><svg><use href="#pause"/></svg></button></div>
+<section id="wardrobe" hidden class="layer"><div class="scene-title"><small id="wardrobeCount"></small><h2>圣诞衣橱</h2><p id="dressLabel"></p></div><button id="wardrobeExit" class="circle" aria-label="收好装扮"><svg><use href="#close"/></svg></button><div id="outfits"></div></section><div class="shade" id="overlay" hidden><div class="sheet"><button class="circle" id="dismiss" aria-label="关闭"><svg><use href="#close"/></svg></button>
+<div id="pauseMenu" hidden><div class="brand">Tara</div><h2>歇一会儿</h2><p id="how"></p><button class="primary" id="resume">继续游戏</button><div class="inline"><button class="sub" id="restart">本关重来</button><button class="sub" id="home">回到小屋</button></div></div>
+<div id="chapters" hidden><small>Tara　✦　圣诞旅程</small><h2>想去哪一站？</h2><div id="stations"></div><p>任选一站练习。想集装扮、拆盲盒，请从小屋里的心愿信出发。</p></div><div id="collection" hidden><small>圣诞诸葛卡</small><h2>我的收藏 <span id="count"></span></h2><div id="grid"></div><p id="collectiontip"></p></div></div></div>
+<section id="card" hidden><div class="mini" id="mint"></div><div id="cardWrap"><img id="print" alt="圣诞诸葛卡"></div><p id="savehint">长按卡片也可以保存</p><div class="choices"><button id="again" class="secondary">再玩一次</button><button class="primary" id="save">保存卡片</button></div><button class="sub" id="library">查看收藏</button></section>
+<section class="shade" id="fault" hidden><div class="sheet"><h2>暂时无法进入雪镇</h2><p>请使用新版浏览器打开，或重新载入。</p><button class="primary" id="retry">重新加载</button></div></section>
+</main>
+
+<script id="licenses" type="text/plain">/*licenses*/</script><script>/*script*/</script></body></html>

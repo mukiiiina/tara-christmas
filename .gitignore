@@ -1,0 +1,35 @@
+node_modules/
+/dist/
+.env
+.env.*
+*.log
+*.pem
+*.key
+*.pfx
+*.zip
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Local drafts, archives and generated QR code
+/旧版备份/
+/版本归档-混合画风/
+/圣诞玩法构思/
+/圣诞游戏预览/
+/手机扫码.png
+/qa/*/
+/qa/end-input.mjs
+
+# Only assets used in the pixel edition
+/media/*
+!/media/Fusion.woff2
+!/media/Fusion-OFL.txt
+!/media/sound/
+/media/sound/*
+!/media/sound/clips.js
+/src/bridge.js
+/src/dream.js
+/src/stage.js
+/src/tara.js
+/src/winter.js

@@ -1,0 +1,20 @@
+{
+  "name": "tara-christmas",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "start": "node scripts/server.mjs",
+    "test": "node --test qa/physics.test.mjs"
+  },
+  "dependencies": {
+    "three": "0.180.0"
+  },
+  "devDependencies": {
+    "@fontsource/fusion-pixel-12px-proportional-sc": "^5.3.1",
+    "esbuild": "0.25.10",
+    "playwright-core": "1.56.1",
+    "prettier": "^3.6.2",
+    "qrcode": "1.5.4"
+  }
+}
